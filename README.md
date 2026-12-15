@@ -1,4 +1,45 @@
-# Seismic_Wave_Directivity
-Based on previous research, ground motion can be amplified in certain direction and show with significant anisotropy. The causes still remain unclear, and different researchers have attributed this phenomenon to several factors, including topographic effect, local geological heterogeneities, wave polarization, wave trapped in fault zone and etc. This phenomenon might have severe impacts on buildings that cause damages, especially in the near-fault area. However, the current seismic design code focus on the perpendicular direction of fault strike only, which is not suitable enough for real situation. The objective of this study will focus on seismic wave directivity in near-fault zone. A total of 104 earthquake events with basic geological data were collected. Causative factors were selected based on previous research. There are three main causes considered of free field stations, included wave polarization, anisotropic stiffness and forward directivity. Data of influence factors were collected accordingly, and Arias Intensity is used to describe the directivity of seismic wave. The deep learning technique was applied to predict Arias Intensity distribution with the given parameters. This research used TensorFlow as the main deep learning tool.
+# Seismic Wave Directivity in the Near-Fault Zone
 
-The file "ML_data.xlsx" only show small part of the original data. The complete data was not uploaded.
+Predicting the direction in which earthquake shaking is strongest, using a neural network trained on 104 earthquake events.
+
+## Why it matters
+
+Ground motion is often stronger in one horizontal direction than another. Near a fault this can seriously damage buildings,
+but seismic design codes mainly consider the direction perpendicular to the fault strike.
+This study looks at what controls that directivity at free-field stations and whether it can be predicted.
+
+## Approach
+
+- **Data:** 104 earthquake events with basic geological data for each station.
+- **Target:** the directional distribution of **Arias Intensity**, with azimuths encoded as sine and cosine.
+- **Inputs (about 47 features):** fault distance, focal depth, magnitude, fault type and geometry (strike, dip, hanging wall / footwall),
+  principal stress directions, site class, and related factors. They represent three suspected causes:
+  wave polarization, anisotropic stiffness and forward directivity.
+- **Model:** a fully connected neural network in TensorFlow with dropout, trained on earthquake-based splits.
+
+## Findings
+
+- At most near-fault sites there was no clear directivity, and the model predicted non-directional records more accurately than directional ones.
+- The lower accuracy on directional records suggests the chosen parameters don't fully explain directivity.
+- Epicentral distance, focal depth and subduction-type earthquakes stood out as important factors.
+  The network also leaned on in-situ stress, fault strike and fault slip type.
+
+## Files
+
+| File | Purpose |
+| --- | --- |
+| `parsedata.py` | Prepares the input and output tables from the raw data |
+| `logistic_azimuth_new.py` | Builds, trains and evaluates the neural network |
+| `ML_data.xlsx` | A small sample of the dataset (the full data isn't public) |
+| `Abstract.pdf` | English abstract |
+| `莊效丞論文長摘要.pdf` | Extended abstract of the thesis (Chinese) |
+
+## Running it
+
+Requires Python 3 with TensorFlow 1.x, NumPy, pandas and matplotlib.
+The script reads a prepared Excel file (`logistic_ML_data_FM5.xlsx`), which isn't included because the full dataset isn't public.
+
+```bash
+python parsedata.py
+python logistic_azimuth_new.py
+```
