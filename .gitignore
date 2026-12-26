@@ -1,0 +1,23 @@
+# 機密
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+
+# 系統與編輯器
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
+
+# 產物與暫存
+build/
+dist/
+*.log
+
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+.ipynb_checkpoints/
