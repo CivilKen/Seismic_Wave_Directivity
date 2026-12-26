@@ -43,3 +43,7 @@ The script reads a prepared Excel file (`logistic_ML_data_FM5.xlsx`), which isn'
 python parsedata.py
 python logistic_azimuth_new.py
 ```
+
+## Changelog
+
+See [CHANGELOG.md](CHANGELOG.md). Branch, commit and pull request rules are in [CONTRIBUTING.md](CONTRIBUTING.md).
